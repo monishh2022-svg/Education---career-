@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPath — Build Your Career</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue-50:  #E6F1FB;
+      --blue-100: #B5D4F4;
+      --blue-400: #378ADD;
+      --blue-600: #185FA5;
+      --blue-800: #0C447C;
+      --blue-900: #042C53;
+      --purple-50: #EEEDFE;
+      --purple-800: #3C3489;
+      --green-50: #EAF3DE;
+      --green-800: #27500A;
+      --amber-50: #FAEEDA;
+      --amber-400: #EF9F27;
+      --amber-600: #BA7517;
+      --amber-800: #633806;
+      --coral-50: #FAECE7;
+      --pink-50: #FBEAF0;
+      --teal-50: #E1F5EE;
+      --gray-100: #F5F5F3;
+      --gray-200: #E8E8E6;
+      --gray-400: #888780;
+      --gray-600: #5F5E5A;
+      --text-primary: #1a1a18;
+      --text-secondary: #5F5E5A;
+      --text-tertiary: #888780;
+      --bg-primary: #ffffff;
+      --bg-secondary: #F8F8F6;
+      --border: #E8E8E6;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      letter-spacing: -0.3px;
+    }
+    .logo span { color: var(--blue-600); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost {
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+    .btn-ghost:hover { background: var(--gray-100); }
+
+    .btn-primary {
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      background: var(--blue-600);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--blue-800); }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 64px 48px 56px;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-50);
+      color: var(--blue-800);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue-400);
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 42px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: normal; color: var(--blue-600); }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 440px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; margin-bottom: 36px; }
+
+    .btn-outline {
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      background: none;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 9px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-outline:hover { background: var(--gray-100); border-color: var(--gray-400); }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .hs-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--blue-600);
+    }
+    .hs-label { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+
+    /* Hero visual */
+    .hero-visual {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .hv-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+    .mini-course {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+    .mini-course:hover { border-color: var(--blue-400); }
+    .mc-icon {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .mc-title { font-size: 13px; font-weight: 500; }
+    .mc-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+    .mc-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 100px;
+      flex-shrink: 0;
+    }
+    .badge-green  { background: var(--green-50);  color: var(--green-800); }
+    .badge-blue   { background: var(--blue-50);   color: var(--blue-800); }
+    .badge-amber  { background: var(--amber-50);  color: var(--amber-800); }
+
+    .hv-progress { margin-top: 16px; }
+    .hv-progress-bar {
+      height: 6px; background: var(--border);
+      border-radius: 3px; overflow: hidden; margin: 6px 0 4px;
+    }
+    .hv-progress-fill {
+      height: 100%; width: 72%;
+      background: var(--blue-600);
+      border-radius: 3px;
+    }
+    .hv-progress-labels {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--text-tertiary);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-item {
+      padding: 22px 0;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .sb-item:last-child { border-right: none; }
+    .sb-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--blue-600);
+    }
+    .sb-label { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 48px 48px;
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      letter-spacing: -0.3px;
+    }
+    .section-link {
+      font-size: 13px;
+      color: var(--blue-600);
+      cursor: pointer;
+    }
+    .section-link:hover { text-decoration: underline; }
+
+    /* ── CATEGORIES ── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .cat-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: var(--bg-primary);
+    }
+    .cat-card:hover { border-color: var(--blue-400); background: var(--blue-50); }
+    .cat-icon { font-size: 28px; margin-bottom: 10px; }
+    .cat-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .cat-count { font-size: 12px; color: var(--text-tertiary); }
+
+    /* ── COURSES ── */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .course-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-primary);
+      transition: border-color 0.15s;
+    }
+    .course-card:hover { border-color: var(--blue-400); }
+
+    .cc-thumb {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .cc-body { padding: 16px; }
+    .cc-cat {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .cc-title {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .cc-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-bottom: 14px;
+    }
+    .cc-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gray-400); }
+    .cc-rating { color: var(--amber-600); }
+    .cc-footer { display: flex; align-items: center; justify-content: space-between; }
+    .cc-price { font-size: 16px; font-weight: 500; color: var(--blue-600); }
+    .cc-enroll {
+      font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      background: var(--blue-50);
+      color: var(--blue-800);
+      border: none;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .cc-enroll:hover { background: var(--blue-100); }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .testi-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: var(--bg-primary);
+    }
+    .testi-stars { color: var(--amber-400); font-size: 14px; margin-bottom: 10px; }
+    .testi-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 10px; }
+    .testi-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 500;
+      flex-shrink: 0;
+    }
+    .testi-name { font-size: 13px; font-weight: 500; }
+    .testi-role { font-size: 11px; color: var(--text-tertiary); }
+
+    /* ── CTA BANNER ── */
+    .cta-wrap { padding: 0 48px 48px; max-width: 1200px; margin: 0 auto; }
+    .cta-banner {
+      background: var(--blue-900);
+      border-radius: var(--radius-lg);
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .cta-h {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .cta-p { font-size: 14px; color: var(--blue-100); }
+    .btn-white {
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      background: #fff;
+      color: var(--blue-900);
+      border: none;
+      padding: 12px 26px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo { font-family: 'DM Serif Display', serif; font-size: 18px; }
+    .footer-logo span { color: var(--blue-600); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); }
+    .footer-copy { font-size: 12px; color: var(--text-tertiary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 36px 20px; gap: 28px; }
+      .hero h1 { font-size: 30px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 32px 20px; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .course-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid { grid-template-columns: 1fr; }
+      .cta-wrap { padding: 0 20px 36px; }
+      .cta-banner { flex-direction: column; text-align: center; padding: 32px 24px; }
+      footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Edu<span>Path</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Courses</a></li>
+    <li><a href="#">Career tracks</a></li>
+    <li><a href="#">Mentors</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-primary">Get started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">Trusted by 50,000+ learners</div>
+    <h1>Build your career with the <em>right skills</em></h1>
+    <p class="hero-desc">Industry-aligned courses in tech, business, and design — learn at your own pace and land your dream job.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Explore courses</button>
+      <button class="btn-outline">View career tracks</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hs-num">200+</div><div class="hs-label">Courses</div></div>
+      <div><div class="hs-num">50k+</div><div class="hs-label">Students</div></div>
+      <div><div class="hs-num">95%</div><div class="hs-label">Job placement</div></div>
+      <div><div class="hs-num">4.8</div><div class="hs-label">Avg rating</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hv-label">Popular right now</div>
+    <div class="mini-course">
+      <div class="mc-icon" style="background:var(--blue-50)">💻</div>
+      <div><div class="mc-title">Full Stack Web Dev</div><div class="mc-sub">48 lessons · 12 weeks</div></div>
+      <span class="mc-badge badge-green">Trending</span>
+    </div>
+    <div class="mini-course">
+      <div class="mc-icon" style="background:var(--purple-50)">📊</div>
+      <div><div class="mc-title">Data Science & ML</div><div class="mc-sub">60 lessons · 16 weeks</div></div>
+      <span class="mc-badge badge-blue">Top rated</span>
+    </div>
+    <div class="mini-course">
+      <div class="mc-icon" style="background:var(--amber-50)">🎨</div>
+      <div><div class="mc-title">UI/UX Design</div><div class="mc-sub">36 lessons · 10 weeks</div></div>
+      <span class="mc-badge badge-amber">New</span>
+    </div>
+    <div class="hv-progress">
+      <div class="hv-progress-bar"><div class="hv-progress-fill"></div></div>
+      <div class="hv-progress-labels"><span>Course completion rate</span><span>72%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="sb-item"><div class="sb-num">200+</div><div class="sb-label">Expert-led courses</div></div>
+  <div class="sb-item"><div class="sb-num">85+</div><div class="sb-label">Hiring partners</div></div>
+  <div class="sb-item"><div class="sb-num">50k+</div><div class="sb-label">Active learners</div></div>
+  <div class="sb-item"><div class="sb-num">12+</div><div class="sb-label">Career tracks</div></div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-title">Browse by category</div>
+    <a class="section-link">All categories →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="cat-icon">💻</div><div class="cat-name">Technology</div><div class="cat-count">82 courses</div></div>
+    <div class="cat-card"><div class="cat-icon">📊</div><div class="cat-name">Data & AI</div><div class="cat-count">56 courses</div></div>
+    <div class="cat-card"><div class="cat-icon">🎨</div><div class="cat-name">Design</div><div class="cat-count">34 courses</div></div>
+    <div class="cat-card"><div class="cat-icon">📈</div><div class="cat-name">Business</div><div class="cat-count">48 courses</div></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-title">Featured courses</div>
+    <a class="section-link">View all →</a>
+  </div>
+  <div class="course-grid">
+    <div class="course-card">
+      <div class="cc-thumb" style="background:var(--blue-50)">💻</div>
+      <div class="cc-body">
+        <div class="cc-cat">Technology</div>
+        <div class="cc-title">Full Stack Web Development</div>
+        <div class="cc-meta"><span>48 lessons</span><div class="cc-dot"></div><span>12 weeks</span><div class="cc-dot"></div><span class="cc-rating">★ 4.9</span></div>
+        <div class="cc-footer"><div class="cc-price">₹4,999</div><button class="cc-enroll">Enroll now</button></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="cc-thumb" style="background:var(--purple-50)">📊</div>
+      <div class="cc-body">
+        <div class="cc-cat">Data & AI</div>
+        <div class="cc-title">Data Science & Machine Learning</div>
+        <div class="cc-meta"><span>60 lessons</span><div class="cc-dot"></div><span>16 weeks</span><div class="cc-dot"></div><span class="cc-rating">★ 4.8</span></div>
+        <div class="cc-footer"><div class="cc-price">₹5,999</div><button class="cc-enroll">Enroll now</button></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="cc-thumb" style="background:var(--amber-50)">🎨</div>
+      <div class="cc-body">
+        <div class="cc-cat">Design</div>
+        <div class="cc-title">UI/UX Design Fundamentals</div>
+        <div class="cc-meta"><span>36 lessons</span><div class="cc-dot"></div><span>10 weeks</span><div class="cc-dot"></div><span class="cc-rating">★ 4.7</span></div>
+        <div class="cc-footer"><div class="cc-price">₹3,999</div><button class="cc-enroll">Enroll now</button></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="cc-thumb" style="background:var(--green-50)">📱</div>
+      <div class="cc-body">
+        <div class="cc-cat">Technology</div>
+        <div class="cc-title">Mobile App Development</div>
+        <div class="cc-meta"><span>42 lessons</span><div class="cc-dot"></div><span>14 weeks</span><div class="cc-dot"></div><span class="cc-rating">★ 4.8</span></div>
+        <div class="cc-footer"><div class="cc-price">₹4,499</div><button class="cc-enroll">Enroll now</button></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="cc-thumb" style="background:var(--coral-50)">📈</div>
+      <div class="cc-body">
+        <div class="cc-cat">Business</div>
+        <div class="cc-title">Digital Marketing Mastery</div>
+        <div class="cc-meta"><span>30 lessons</span><div class="cc-dot"></div><span>8 weeks</span><div class="cc-dot"></div><span class="cc-rating">★ 4.6</span></div>
+        <div class="cc-footer"><div class="cc-price">₹2,999</div><button class="cc-enroll">Enroll now</button></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="cc-thumb" style="background:var(--pink-50)">☁️</div>
+      <div class="cc-body">
+        <div class="cc-cat">Technology</div>
+        <div class="cc-title">Cloud Computing & DevOps</div>
+        <div class="cc-meta"><span>52 lessons</span><div class="cc-dot"></div><span>14 weeks</span><div class="cc-dot"></div><span class="cc-rating">★ 4.9</span></div>
+        <div class="cc-footer"><div class="cc-price">₹5,499</div><button class="cc-enroll">Enroll now</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-header"><div class="section-title">What our learners say</div></div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"I landed a software engineer role at a top startup within 3 months of completing the Full Stack course."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--blue-50);color:var(--blue-800)">AK</div>
+        <div><div class="testi-name">Arjun Kumar</div><div class="testi-role">Software Engineer, Bangalore</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The Data Science track gave me hands-on projects that made my resume stand out immediately."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--purple-50);color:var(--purple-800)">PS</div>
+        <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Data Analyst, Chennai</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <div class="testi-text">"Best investment I made for my career. The mentors are industry professionals who truly guide you."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--green-50);color:var(--green-800)">RV</div>
+        <div><div class="testi-name">Ravi Varma</div><div class="testi-role">UX Designer, Hyderabad</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-wrap">
+  <div class="cta-banner">
+    <div>
+      <div class="cta-h">Ready to transform your career?</div>
+      <div class="cta-p">Join 50,000+ learners already building their future with EduPath.</div>
+    </div>
+    <button class="btn-white">Start learning today</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Edu<span>Path</span></div>
+  <div class="footer-links">
+    <a href="#">Courses</a>
+    <a href="#">About</a>
+    <a href="#">Careers</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="footer-copy">© 2026 EduPath. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
